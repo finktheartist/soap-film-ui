@@ -47,7 +47,7 @@ const PAGE_CSS = `  :root { --ink: #16161A; --mute: #888894; --line: rgba(22, 22
   .hint { margin: 0 4px; color: var(--mute); font-size: 13px; }
   .said { margin: 10px 4px 0; min-height: 1.45em; font-variant-numeric: tabular-nums; }
   .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 12px 4px 0; }
-  .pill { appearance: none; border: 1px solid var(--line); background: #FFFFFF; color: #555562; font: 600 12px/1 var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .pill { appearance: none; border: 1px solid var(--line); background: #FFFFFF; color: #555562; font: 600 12px/1 var(--sans); padding: 8px 14px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
   .pill:hover { color: var(--ink); } .pill[aria-pressed=false] { color: var(--mute); } .pill:disabled { opacity: .45; cursor: default; }
   a { color: inherit; } :focus-visible { outline: 2px solid rgba(22, 22, 26, .35); outline-offset: 3px; }
   code { font: 12.5px/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 2px 6px; border-radius: 6px; background: #F4F4F6; }`;
@@ -186,12 +186,12 @@ ${PAGE_CSS}
 <header>
   <h1>Soap Film UI</h1>
   <p>${COUNT[0].toUpperCase() + COUNT.slice(1)} ordinary controls made of soap film. Real thin-film colour, a fluid simulation your hand stirs, and bubbles that swell, coalesce, bud and pop. Each is one file with no dependencies.</p>
-  <div class="links"><a class="pill" href="https://github.com/${REPO}">Code on GitHub</a><button class="pill" type="button" id="sound" aria-pressed="true">Sound on</button></div>
+  <div class="links"><a class="pill" href="https://github.com/${REPO}" target="_blank" rel="noopener">Code on GitHub</a><a class="pill" href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist on X</a><a class="pill" href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener">@finktheartist on Instagram</a><button class="pill" type="button" id="sound" aria-pressed="true">Sound on</button></div>
 </header>
 <main id="grid" style="width:min(1320px, 100vw - 32px);text-align:center">
 ${SPEC.map(card).join('\n')}
 </main>
-<footer>MIT licensed. Made by <a href="https://github.com/finktheartist">finktheartist</a>. Needs WebGL2; drawn for a white page.</footer>
+<footer>MIT licensed. Made by <a href="https://github.com/finktheartist" target="_blank" rel="noopener">finktheartist</a> · <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist on X</a> · <a href="https://www.instagram.com/finktheartist/" target="_blank" rel="noopener">@finktheartist on Instagram</a>. Needs WebGL2; drawn for a white page.</footer>
 ${SPEC.map((c) => `<script src="../${c.id}/${c.id}.js"></script>`).join('\n')}
 <script>
 // The gallery's own wiring. Each control is all in its own file.
